@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: devop_fastapi
+    restart: always
+    environment:
+      - ENVIRONMENT=production
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:alpine
+    container_name: devop_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - web
